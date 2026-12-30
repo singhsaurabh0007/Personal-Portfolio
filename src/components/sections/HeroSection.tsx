@@ -1,7 +1,44 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Download, Terminal, MapPin, GraduationCap, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Download,
+  Terminal,
+  MapPin,
+  GraduationCap,
+  Award,
+  Sparkles,
+} from 'lucide-react';
 import { SITE_META, VERIFIED_CODING_STATS } from '../../data/profile';
 import { GitHubIcon, LinkedInIcon, LeetCodeIcon, GfgIcon } from '../ui/Icons';
+
+const HERO_PREVIEWS = [
+  {
+    slug: 'skillbridge-ai',
+    title: 'SkillBridge AI',
+    meta: 'MERN · OpenRouter LLM · Levenshtein Match',
+    src: '/images/skillbridge-landing.png',
+    badge: 'Flagship 01',
+    badgeClass: 'text-indigo-300 border-indigo-400/35 bg-indigo-500/20',
+  },
+  {
+    slug: 'resqroute',
+    title: 'ResQRoute',
+    meta: 'C++17 · Dijkstra / A* · 71.6k OSM Nodes',
+    src: '/images/resqroute-overview.png',
+    badge: 'Flagship 02',
+    badgeClass: 'text-sky-300 border-sky-400/35 bg-sky-500/20',
+  },
+  {
+    slug: 'heartify',
+    title: 'Heartify',
+    meta: 'Flask · 21-Feature ML · Team Project',
+    src: '/images/heartify-home.png',
+    badge: 'Featured App',
+    badgeClass: 'text-emerald-300 border-emerald-400/35 bg-emerald-500/20',
+  },
+];
 
 export function HeroSection() {
   const scrollToProjects = () => {
@@ -12,17 +49,25 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-[var(--border)] pt-14 pb-20 sm:pt-20 sm:pb-28"
+      className="relative overflow-hidden border-b border-[var(--border)] pt-12 pb-16 sm:pt-16 sm:pb-24"
     >
-      {/* Atmospheric lighting + precision grid */}
+      {/* Atmospheric animated lighting + precision grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-tech-grid mask-radial-fade opacity-90"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-[120px]"
+        animate={{ x: [0, 32, 0], y: [0, -18, 0] }}
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-44 left-1/2 h-[540px] w-[860px] -translate-x-1/2 rounded-full blur-[125px]"
         style={{ background: 'radial-gradient(circle, var(--glow-a) 0%, var(--glow-b) 45%, transparent 72%)' }}
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ x: [0, -24, 0], y: [0, 14, 0] }}
+        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute top-48 -right-32 h-[340px] w-[340px] rounded-full bg-indigo-500/10 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -49,13 +94,13 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.65rem] lg:leading-[1.08]"
+              className="text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.7rem] lg:leading-[1.07]"
             >
               {SITE_META.headline}
               <span className="mt-2 block text-gradient-accent">
                 Building software. Solving problems.
               </span>
-              <span className="mt-1 block text-2xl font-normal tracking-tight text-[var(--text-secondary)] sm:text-3xl lg:text-[2.1rem]">
+              <span className="mt-1.5 block text-2xl font-normal tracking-tight text-[var(--text-secondary)] sm:text-3xl lg:text-[2.1rem]">
                 Exploring what’s next.
               </span>
             </motion.h1>
@@ -65,7 +110,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.14 }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+              className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[17px]"
             >
               {SITE_META.intro}
             </motion.p>
@@ -80,9 +125,9 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={scrollToProjects}
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgba(99,102,241,0.65)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgba(99,102,241,0.8)]"
+                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 px-5.5 py-3 text-sm font-semibold text-white shadow-[0_12px_34px_-10px_rgba(99,102,241,0.72)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(99,102,241,0.85)]"
               >
-                View Projects
+                Explore Case Studies
                 <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </button>
 
@@ -102,7 +147,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-8 flex flex-wrap items-center gap-2.5"
             >
               <span className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 Profiles
@@ -119,7 +164,7 @@ export function HeroSection() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 >
                   <Icon className="h-3.5 w-3.5" />
                   {label}
@@ -135,7 +180,6 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="surface-panel rounded-2xl p-5 sm:p-6"
           >
-            {/* Window chrome */}
             <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
                 <Terminal className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -143,12 +187,12 @@ export function HeroSection() {
                   saurabh@portfolio:~
                 </span>
               </div>
-              <span className="rounded-md bg-[var(--emerald-soft)] px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[var(--emerald)]">
+              <span className="inline-flex items-center gap-1 rounded-md bg-[var(--emerald-soft)] px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[var(--emerald)]">
+                <Sparkles className="h-2.5 w-2.5" />
                 B.E. CSE ’27
               </span>
             </div>
 
-            {/* Structured JSON-inspired identity readout */}
             <pre className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 font-mono-tabular text-[12px] leading-relaxed text-[var(--text-secondary)]">
               <code>
                 <span className="text-[var(--text-muted)]">{'// engineer.config.ts'}</span>
@@ -164,7 +208,6 @@ export function HeroSection() {
               </code>
             </pre>
 
-            {/* Verified quick metrics */}
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
                 <p className="font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -202,6 +245,62 @@ export function HeroSection() {
             </div>
           </motion.div>
         </div>
+
+        {/* Live 3-up Selected Builds Screenshot Preview Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.36 }}
+          className="mt-14 sm:mt-16"
+        >
+          <div className="mb-3 flex items-center justify-between">
+            <span className="font-mono-tabular text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Real App Snapshots · Click to Inspect Case Study & Diagrams
+            </span>
+            <button
+              type="button"
+              onClick={scrollToProjects}
+              className="hidden items-center gap-1 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--accent)] sm:inline-flex"
+            >
+              All 5 Projects <ArrowDownRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {HERO_PREVIEWS.map((item) => (
+              <Link
+                key={item.slug}
+                to={`/projects/${item.slug}`}
+                className="group surface-panel overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#07090F]">
+                  <img
+                    src={item.src}
+                    alt={`${item.title} screenshot preview`}
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <span
+                    className={`absolute left-3 top-3 rounded-full border px-2.5 py-0.5 font-mono-tabular text-[10px] font-medium backdrop-blur-md ${item.badgeClass}`}
+                  >
+                    {item.badge}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 px-4 py-3">
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                      {item.title}
+                    </p>
+                    <p className="font-mono-tabular text-[10.5px] text-[var(--text-muted)]">
+                      {item.meta}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

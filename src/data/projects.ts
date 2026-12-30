@@ -44,6 +44,12 @@ export interface ProjectItem {
     alt: string;
     caption: string;
   };
+  screenshots?: {
+    src: string;
+    label: string;
+    alt: string;
+    caption: string;
+  }[];
   disclaimer?: string;
 }
 
@@ -191,6 +197,37 @@ const totalScore = Math.max(
         items: ['User', 'Resume', 'JobAnalysis', 'Roadmap', 'ResourceCache (skill + level index)'],
       },
     ],
+    screenshot: {
+      src: '/images/skillbridge-landing.png',
+      alt: 'SkillBridge AI landing page showing hero copy and Match Report summary card',
+      caption: 'Actual SkillBridge AI landing page with Match Report preview, navigation, and No-Resume Mode.',
+    },
+    screenshots: [
+      {
+        src: '/images/skillbridge-landing.png',
+        label: 'Landing & Match Card',
+        alt: 'SkillBridge AI landing page showing hero headline and Match Report card',
+        caption: 'SkillBridge AI landing interface with Match Report summary (78 match score, matched skills, and gap tags).',
+      },
+      {
+        src: '/images/skillbridge-analyzer.png',
+        label: 'JD Analyzer',
+        alt: 'SkillBridge AI JD Analyzer screen with resume dropdown and job description input',
+        caption: 'JD Analyzer workspace where users select an uploaded PDF resume, enter target job title, and paste a full JD.',
+      },
+      {
+        src: '/images/skillbridge-roadmap.png',
+        label: 'Career Roadmap',
+        alt: 'SkillBridge AI Career Roadmap displaying 6-month 3-phase plan for Software Engineer',
+        caption: 'AI-generated Career Roadmap showing target role, estimated 6-month timeline, and structured multi-phase milestones.',
+      },
+      {
+        src: '/images/skillbridge-history.png',
+        label: 'Score Progression',
+        alt: 'SkillBridge AI Analysis History showing Score Progression trend chart and summary metrics',
+        caption: 'Analysis History tracking past JD evaluations with score progression chart and summary KPIs (Total, Highest, Average, Latest).',
+      },
+    ],
   },
   {
     slug: 'resqroute',
@@ -332,6 +369,15 @@ if (id !== undefined && this.pending.has(id)) {
       caption:
         'Actual screenshot from ResQRoute repository (docs/screenshots/app-overview.png): Chandigarh OSM graph (71,656 nodes, 179,054 edges, 23.6 MB) computing a 29.74 km route with Dijkstra (46,573 nodes explored, 15.01 ms).',
     },
+    screenshots: [
+      {
+        src: '/images/resqroute-overview.png',
+        label: 'Chandigarh OSM Route',
+        alt: 'ResQRoute live Chandigarh road network screenshot showing 71,656 nodes and Dijkstra route calculation',
+        caption:
+          'Actual screenshot from ResQRoute: Chandigarh OSM graph (71,656 nodes, 179,054 edges, 23.6 MB) computing a 29.74 km route with Dijkstra (46,573 nodes explored, 15.01 ms).',
+      },
+    ],
   },
   {
     slug: 'smart-library-system-cpp',
@@ -574,6 +620,25 @@ result = (
       { title: 'Frontend Templates (My Role)', tech: 'HTML · CSS · JS', items: ['homepage & user_interface2', 'diet, blood-pressure, stress-management', 'physical-activity, cardiologist, types'] },
       { title: 'Web Server', tech: 'Flask 3.1 · Gunicorn', items: ['GET/POST /predict', 'Page routing aliases', 'GET /health'] },
       { title: 'ML Inference Layer (Team)', tech: 'Scikit-learn · NumPy', items: ['21-feature FEATURE_SPECS', 'scaler.pkl transform', 'model.pkl (RandomForestClassifier)'] },
+    ],
+    screenshot: {
+      src: '/images/heartify-home.png',
+      alt: 'Heartify home page hero banner: Early Detection Saves Lives',
+      caption: 'Heartify homepage hero interface and educational overview cards (HTML/CSS/JS frontend built by Saurabh).',
+    },
+    screenshots: [
+      {
+        src: '/images/heartify-home.png',
+        label: 'Home & Awareness',
+        alt: 'Heartify homepage banner reading Early Detection Saves Lives',
+        caption: 'Heartify homepage hero slider and quick educational cards on cardiovascular awareness.',
+      },
+      {
+        src: '/images/heartify-assessment.png',
+        label: 'Risk Assessment Form',
+        alt: 'Heartify 3-column Heart Disease Risk Assessment form with Medical Conditions, Lifestyle Factors, and Healthcare Access',
+        caption: 'Structured 21-feature screening form organized across Medical Conditions, Lifestyle Factors, and Healthcare Access.',
+      },
     ],
     disclaimer:
       'Academic Prototype Disclaimer: Heartify is a student team project built for educational demonstration only. Although accuracy.txt in the repository logs a RandomForestClassifier score of 98.28%, the model is not clinically validated and must never be used for medical diagnosis or treatment decisions.',

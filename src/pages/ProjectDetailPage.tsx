@@ -26,7 +26,8 @@ import {
 } from 'recharts';
 import { getProjectBySlug, PROJECTS, RESQROUTE_BENCHMARK_SAMPLE } from '../data/projects';
 import { GitHubIcon } from '../components/ui/Icons';
-import { ArchitectureDiagram } from '../components/interactive/ArchitectureDiagram';
+import { ScreenshotGallery } from '../components/ui/ScreenshotGallery';
+import { ProjectDiagrams } from '../components/interactive/ProjectDiagrams';
 import { SkillBridgePreview } from '../components/interactive/SkillBridgePreview';
 import { ResQRouteLab } from '../components/interactive/ResQRouteLab';
 
@@ -83,7 +84,6 @@ export function ProjectDetailPage() {
   return (
     <main className="pb-20 pt-10 sm:pt-14">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Back link */}
         <Link
           to="/#projects"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
@@ -148,13 +148,9 @@ export function ProjectDetailPage() {
             )}
           </div>
 
-          {/* Metrics strip */}
           <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {project.metrics.map((m) => (
-              <div
-                key={m.label}
-                className="surface-panel rounded-2xl p-4"
-              >
+              <div key={m.label} className="surface-panel rounded-2xl p-4">
                 <p className="font-mono-tabular text-xl font-semibold text-[var(--text-primary)]">
                   {m.value}
                 </p>
@@ -171,6 +167,21 @@ export function ProjectDetailPage() {
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
             <span>{project.disclaimer}</span>
           </div>
+        )}
+
+        {/* Real Application Screenshot Gallery */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <section className="mt-10">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xl font-semibold text-[var(--text-primary)]">
+                Application Screenshots ({project.screenshots.length})
+              </h2>
+              <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
+                Click any screenshot to zoom full-screen
+              </span>
+            </div>
+            <ScreenshotGallery shots={project.screenshots} accent={project.accent} />
+          </section>
         )}
 
         {/* Problem & Solution */}
@@ -193,36 +204,29 @@ export function ProjectDetailPage() {
           </div>
         </section>
 
-        {/* Flagship-specific visual showcase */}
+        {/* Full Interactive UML & System Diagrams Suite (ALL 5 PROJECTS) */}
+        <section className="mt-12">
+          <ProjectDiagrams
+            slug={project.slug}
+            projectTitle={project.title}
+            accent={project.accent}
+            architectureLayers={project.architectureLayers}
+            architectureSummary={project.architectureSummary}
+          />
+        </section>
+
+        {/* Flagship interactive sandboxes */}
         {project.slug === 'skillbridge-ai' && (
-          <section className="mt-10">
+          <section className="mt-12">
             <h2 className="mb-4 text-xl font-semibold text-[var(--text-primary)]">
-              Interactive Skill Matching & Roadmap Preview
+              Interactive Skill Matching & Roadmap Lab
             </h2>
             <SkillBridgePreview />
           </section>
         )}
 
         {project.slug === 'resqroute' && (
-          <section className="mt-10 space-y-8">
-            {project.screenshot && (
-              <div>
-                <h2 className="mb-4 text-xl font-semibold text-[var(--text-primary)]">
-                  Actual Application Screenshot
-                </h2>
-                <figure className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]">
-                  <img
-                    src={project.screenshot.src}
-                    alt={project.screenshot.alt}
-                    className="w-full object-cover"
-                  />
-                  <figcaption className="border-t border-[var(--border)] px-4 py-3 text-xs text-[var(--text-secondary)]">
-                    {project.screenshot.caption}
-                  </figcaption>
-                </figure>
-              </div>
-            )}
-
+          <section className="mt-12 space-y-8">
             <div>
               <h2 className="mb-4 text-xl font-semibold text-[var(--text-primary)]">
                 Interactive Dijkstra vs. A* Pathfinding Lab
@@ -230,7 +234,6 @@ export function ProjectDetailPage() {
               <ResQRouteLab />
             </div>
 
-            {/* Documented Sonipat Benchmark Comparison */}
             <div className="surface-panel rounded-2xl p-5 sm:p-6">
               <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -313,20 +316,8 @@ export function ProjectDetailPage() {
           </section>
         )}
 
-        {/* System Architecture Diagram */}
-        <section className="mt-10">
-          <p className="mb-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-            {project.architectureSummary}
-          </p>
-          <ArchitectureDiagram
-            title={`${project.title} — Layered Flow`}
-            layers={project.architectureLayers}
-            accent={project.accent}
-          />
-        </section>
-
         {/* Tech Stack breakdown */}
-        <section className="mt-10">
+        <section className="mt-12">
           <h2 className="mb-4 text-xl font-semibold text-[var(--text-primary)]">
             Verified Technology Stack
           </h2>
@@ -353,7 +344,7 @@ export function ProjectDetailPage() {
         </section>
 
         {/* Implemented vs Planned / Limitations */}
-        <section className="mt-10 grid gap-5 md:grid-cols-2">
+        <section className="mt-12 grid gap-5 md:grid-cols-2">
           <div className="surface-panel rounded-2xl p-6">
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
@@ -386,7 +377,7 @@ export function ProjectDetailPage() {
         </section>
 
         {/* Engineering Challenges */}
-        <section className="mt-10">
+        <section className="mt-12">
           <h2 className="mb-4 text-xl font-semibold text-[var(--text-primary)]">
             Technical Challenges & Decisions
           </h2>
@@ -403,7 +394,7 @@ export function ProjectDetailPage() {
         </section>
 
         {/* Verbatim Source Code Snippet */}
-        <section className="mt-10">
+        <section className="mt-12">
           <div className="surface-panel overflow-hidden rounded-2xl">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg)] px-4 py-3">
               <div className="flex items-center gap-2">
