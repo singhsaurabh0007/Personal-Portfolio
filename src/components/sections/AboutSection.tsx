@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ABOUT_FACTS, ABOUT_PARAGRAPHS } from '../../data/profile';
+import { ABOUT_FACTS, ABOUT_PARAGRAPHS, SITE_META } from '../../data/profile';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function AboutSection() {
@@ -13,7 +13,7 @@ export function AboutSection() {
           description="How I approach software development, backend architecture, and continuous growth."
         />
 
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -44,24 +44,43 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: 0.1 }}
-            className="surface-panel grid grid-cols-1 divide-y divide-[var(--border)] overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-y-0"
+            className="space-y-4"
           >
-            {ABOUT_FACTS.map((fact, idx) => (
-              <div
-                key={fact.label}
-                className={`p-5 transition-colors hover:bg-[var(--bg-subtle)] ${
-                  idx % 2 === 1 ? 'sm:border-l sm:border-[var(--border)]' : ''
-                } ${idx >= 2 ? 'sm:border-t sm:border-[var(--border)]' : ''}`}
-              >
-                <p className="font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                  {fact.label}
-                </p>
-                <p className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
-                  {fact.value}
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{fact.sub}</p>
+            {/* Refined editorial portrait card */}
+            <div className="surface-panel overflow-hidden rounded-2xl">
+              <div className="relative aspect-[4/3.3] w-full overflow-hidden bg-[var(--bg)]">
+                <img
+                  src={SITE_META.avatarUrl}
+                  alt="Saurabh Singh headshot"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4">
+                  <p className="text-sm font-semibold text-white">{SITE_META.name}</p>
+                  <p className="font-mono-tabular text-[10.5px] text-slate-200">
+                    {SITE_META.location} · Class of {SITE_META.graduation}
+                  </p>
+                </div>
               </div>
-            ))}
+            </div>
+
+            <div className="surface-panel grid grid-cols-1 divide-y divide-[var(--border)] overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-y-0">
+              {ABOUT_FACTS.map((fact, idx) => (
+                <div
+                  key={fact.label}
+                  className={`p-4 transition-colors hover:bg-[var(--bg-subtle)] ${
+                    idx % 2 === 1 ? 'sm:border-l sm:border-[var(--border)]' : ''
+                  } ${idx >= 2 ? 'sm:border-t sm:border-[var(--border)]' : ''}`}
+                >
+                  <p className="font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                    {fact.label}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                    {fact.value}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{fact.sub}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>

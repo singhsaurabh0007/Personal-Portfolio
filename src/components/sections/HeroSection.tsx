@@ -173,33 +173,57 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right column: Engineering Snapshot Card */}
+          {/* Right column: Portrait + Engineering Snapshot Card */}
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="surface-panel rounded-2xl p-5 sm:p-6"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div className="flex items-center gap-2">
-                <Terminal className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                  saurabh@portfolio:~
+            {/* Portrait header */}
+            <div className="mb-4 flex items-center gap-4 border-b border-[var(--border)] pb-4">
+              <div className="relative shrink-0">
+                <div className="h-20 w-20 overflow-hidden rounded-2xl border border-indigo-400/35 bg-[var(--bg)] shadow-[0_0_28px_-6px_rgba(99,102,241,0.55)] ring-2 ring-indigo-500/20 sm:h-24 sm:w-24">
+                  <img
+                    src={SITE_META.avatarUrl}
+                    alt="Portrait of Saurabh Singh, Software Engineer"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <span
+                  title="Open to Opportunities"
+                  className="absolute -bottom-1 -right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full border-2 border-[var(--bg-elevated)] bg-emerald-500"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-md bg-[var(--emerald-soft)] px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[var(--emerald)]">
-                <Sparkles className="h-2.5 w-2.5" />
-                B.E. CSE ’27
-              </span>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--emerald-soft)] px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[var(--emerald)]">
+                    <Sparkles className="h-2.5 w-2.5" />
+                    B.E. CSE ’27
+                  </span>
+                </div>
+                <h2 className="mt-1.5 truncate text-lg font-semibold text-[var(--text-primary)]">
+                  {SITE_META.name}
+                </h2>
+                <p className="text-xs leading-snug text-[var(--text-secondary)]">
+                  Backend Developer · C++ · Applied AI
+                </p>
+                <div className="mt-1.5 flex items-center gap-1.5 font-mono-tabular text-[10.5px] text-[var(--text-muted)]">
+                  <Terminal className="h-3 w-3 text-[var(--accent)]" />
+                  <span>saurabh@portfolio:~</span>
+                </div>
+              </div>
             </div>
 
-            <pre className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 font-mono-tabular text-[12px] leading-relaxed text-[var(--text-secondary)]">
+            <pre className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 font-mono-tabular text-[11.5px] leading-relaxed text-[var(--text-secondary)]">
               <code>
                 <span className="text-[var(--text-muted)]">{'// engineer.config.ts'}</span>
                 {'\n'}
                 <span className="text-indigo-600 dark:text-indigo-400">const</span> engineer = {'{'}
                 {'\n'}
-                {'  '}name: <span className="text-emerald-700 dark:text-emerald-400">'Saurabh Singh'</span>,{'\n'}
                 {'  '}focus: [<span className="text-sky-700 dark:text-sky-400">'Backend'</span>, <span className="text-sky-700 dark:text-sky-400">'C++'</span>, <span className="text-sky-700 dark:text-sky-400">'Applied AI'</span>],{'\n'}
                 {'  '}cgpa: <span className="text-amber-700 dark:text-amber-400">8.83</span>,{'\n'}
                 {'  '}flagships: [<span className="text-emerald-700 dark:text-emerald-400">'SkillBridge AI'</span>, <span className="text-emerald-700 dark:text-emerald-400">'ResQRoute'</span>],{'\n'}

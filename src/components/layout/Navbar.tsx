@@ -67,7 +67,7 @@ export function Navbar() {
       />
 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand monogram */}
+        {/* Brand avatar + name */}
         <Link
           to="/"
           onClick={() => {
@@ -75,9 +75,12 @@ export function Navbar() {
           }}
           className="group flex items-center gap-2.5 text-[var(--text-primary)]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono-tabular text-xs font-semibold tracking-tight transition group-hover:border-[var(--accent)]">
-            {SITE_META.initials}
-            <span className="text-[var(--emerald)]">.</span>
+          <span className="relative h-8 w-8 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] ring-1 ring-indigo-500/20 transition group-hover:border-[var(--accent)]">
+            <img
+              src={SITE_META.avatarUrl}
+              alt={SITE_META.name}
+              className="h-full w-full object-cover object-top"
+            />
           </span>
           <span className="hidden text-sm font-semibold tracking-tight sm:inline">
             {SITE_META.name}

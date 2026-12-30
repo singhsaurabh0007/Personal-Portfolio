@@ -1,6 +1,7 @@
 export const SITE_META = {
   name: 'Saurabh Singh',
   initials: 'SS',
+  avatarUrl: '/images/saurabh-portrait.jpg',
   title: 'Saurabh Singh — Software Engineer | Backend Developer',
   roleLine: 'Software Engineer | Backend Developer | CSE Student',
   headline: "Hi, I'm Saurabh Singh.",
